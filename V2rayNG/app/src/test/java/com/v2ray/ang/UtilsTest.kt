@@ -59,4 +59,9 @@ class UtilsTest {
         assertFalse(Utils.isIpInCidr("192.168.1.1", "invalid-cidr"))
     }
 
+
+    @Test
+    fun test_isXray() {
+        assertTrue(Utils.isXray())
+    }
 }

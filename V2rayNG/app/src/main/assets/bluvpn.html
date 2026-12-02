@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark" data-lite="0">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark light" />
+  <title>BLU VPN</title>
+  <style>
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("./web/fonts/Vazirmatn-VF.woff2") format("woff2-variations"),
+       url("./web/fonts/Vazirmatn-VF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --safe-top: 0px;
+  --safe-bottom: 0px;
+  --font-sans: "Vazirmatn", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Light Theme: White, Blue, Soft Slate Gray */
+  --bg-canvas: #F3F6FB;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EBF0F8;
+  --bg-elevated: #F8FAFE;
+  --border-subtle: #DCE4F2;
+  --border-strong: #C2D0E8;
+
+  --text-primary: #0B192E;
+  --text-secondary: #475873;
+  --text-muted: #72839E;
+
+  --brand-navy: #0B2D6B;
+  --brand-blue: #155EEF;
+  --brand-blue-hover: #0F4FD1;
+  --brand-blue-soft: #E6F0FF;
+  --brand-blue-border: #ADC8FF;
+
+  --status-ok: #0E9F6E;
+  --status-ok-bg: #E6F7F1;
+  --status-ok-border: #9CE0C8;
+
+  --status-warn: #D97706;
+  --status-warn-bg: #FEF4E6;
+  --status-warn-border: #FCD39B;
+
+  --status-danger: #DC2626;
+  --status-danger-bg: #FEECEC;
+  --status-danger-border: #FCA5A5;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+}
+
+[data-theme="dark"] {
+  /* Dark Theme: True Black/Obsidian, Deep Navy, Electric Blue, Crisp White */
+  --bg-canvas: #070B14;
+  --bg-surface: #0E1628;
+  --bg-subtle: #142038;
+  --bg-elevated: #182642;
+  --border-subtle: #1E2E4F;
+  --border-strong: #2B416E;
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #AFC0DC;
+  --text-muted: #7689AA;
+
+  --brand-navy: #163B88;
+  --brand-blue: #2563EB;
+  --brand-blue-hover: #3B82F6;
+  --brand-blue-soft: #132852;
+  --brand-blue-border: #2B54A3;
+
+  --status-ok: #34D399;
+  --status-ok-bg: #0B2B24;
+  --status-ok-border: #175948;
+
+  --status-warn: #FBBF24;
+  --status-warn-bg: #2E220B;
+  --status-warn-border: #6B4D12;
+
+  --status-danger: #F87171;
+  --status-danger-bg: #2D1217;
+  --status-danger-border: #6E232C;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+[data-lite="1"] *,
+[data-lite="1"] *::before,
+[data-lite="1"] *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+#root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-shell {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+  background: var(--bg-canvas);
+}
+
+/* ---------- Top Header ---------- */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 19px;
+  color: #0B2D6B;
+  flex-shrink: 0;
+}
+
+.brand-titles {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-name {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.2;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- Main Scroll Area ---------- */
+.main-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px 14px 18px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+}
+
+.card-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.section-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* ---------- Status Pill ---------- */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.status-badge.is-connected {
+  background: var(--status-ok-bg);
+  border-color: var(--status-ok-border);
+  color: var(--status-ok);
+}
+
+.status-badge.is-connected .status-dot {
+  background: var(--status-ok);
+}
+
+.status-badge.is-connecting {
+  background: var(--status-warn-bg);
+  border-color: var(--status-warn-border);
+  color: var(--status-warn);
+}
+
+.status-badge.is-connecting .status-dot {
+  background: var(--status-warn);
+}
+
+/* ---------- Purpose-Built Button System ---------- */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* 1. Primary Hero Connect Button */
+.btn-connect {
+  width: 100%;
+  min-height: 54px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--brand-blue);
+  background: var(--brand-blue);
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 20px;
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.btn-connect:active:not(:disabled) {
+  transform: scale(0.985);
+  background: var(--brand-blue-hover);
+}
+
+/* 2. Distinct Stop / Disconnect Button */
+.btn-disconnect {
+  width: 100%;
+  min-height: 54px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--status-danger);
+  background: var(--status-danger-bg);
+  color: var(--status-danger);
+  font-size: 15px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 20px;
+  transition: transform 0.1s ease;
+}
+
+.btn-disconnect:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+/* 3. Cancel In-Flight Connection Button */
+.btn-cancel-conn {
+  width: 100%;
+  min-height: 50px;
+  border-radius: var(--radius-md);
+  border: 1.5px dashed var(--status-warn);
+  background: var(--status-warn-bg);
+  color: var(--status-warn);
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+}
+
+/* 4. Add / Create Button */
+.btn-add {
+  min-height: 38px;
+  padding: 7px 13px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--brand-blue-border);
+  background: var(--brand-blue-soft);
+  color: var(--brand-blue-hover);
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+[data-theme="dark"] .btn-add {
+  color: #93C5FD;
+}
+
+/* 5. Refresh / Sync Utility Button */
+.btn-refresh {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.btn-refresh:active:not(:disabled) {
+  background: var(--bg-subtle);
+}
+
+/* 6. Destructive / Warning Delete Button */
+.btn-danger {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--status-danger-border);
+  background: var(--status-danger-bg);
+  color: var(--status-danger);
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 7. Header / Plain Settings Icon Button */
+.btn-icon-plain {
+  height: 34px;
+  min-width: 34px;
+  padding: 0 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.btn-icon-plain:active {
+  background: var(--bg-subtle);
+}
+
+/* 8. Confirm vs Cancel Pair */
+.btn-confirm {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--brand-blue);
+  background: var(--brand-blue);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.btn-cancel {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* 9. Mode Segmented Selector & Group Selector Chips */
+.seg-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 4px;
+  background: var(--bg-subtle);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.seg-btn {
+  min-height: 36px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 4px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.seg-btn.is-selected {
+  background: var(--bg-surface);
+  border-color: var(--brand-blue-border);
+  color: var(--text-primary);
+}
+
+.seg-check {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand-blue);
+}
+
+.group-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.group-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.group-chip {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.group-chip.is-selected {
+  background: var(--brand-blue-soft);
+  border-color: var(--brand-blue);
+  color: var(--text-primary);
+}
+
+.group-count {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+}
+
+/* ---------- Metrics Grid on Home ---------- */
+.active-server-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.active-server-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.meta-caption {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.meta-value {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.metric-tile {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.metric-title {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.metric-num {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-primary);
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: start;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ltr-token {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* ---------- Performance-Optimized List Rows ---------- */
+.cfg-row {
+  content-visibility: auto;
+  contain-intrinsic-size: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.setting-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.setting-row:first-child {
+  padding-top: 0;
+}
+
+.setting-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.setting-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.setting-desc {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.quick-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.notice-banner {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--brand-blue-border);
+  background: var(--brand-blue-soft);
+  color: var(--text-primary);
+  font-size: 12px;
+}
+
+/* ---------- Bottom Navigation ---------- */
+.bottom-nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  padding: 6px 8px;
+  flex-shrink: 0;
+}
+
+.nav-item {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 6px 4px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.nav-item.is-active {
+  color: var(--brand-blue);
+  background: var(--brand-blue-soft);
+}
+
+[data-theme="dark"] .nav-item.is-active {
+  color: #60A5FA;
+}
+
+@media (max-width: 360px) {
+  .main-scroll {
+    padding: 10px;
+  }
+  .card {
+    padding: 11px;
+  }
+  .btn-connect,
+  .btn-disconnect {
+    min-height: 48px;
+    font-size: 14.5px;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="./web/vendor/react.production.min.js"></script>
+  <script src="./web/vendor/react-dom.production.min.js"></script>
+  <script>
+(function () {
+  "use strict";
+
+  var h = React.createElement;
+  var useState = React.useState;
+  var useEffect = React.useEffect;
+  var useRef = React.useRef;
+  var useCallback = React.useCallback;
+
+  /* ---------- Native Bridge (window.Abinet / __abiRes / __abiEvt) ---------- */
+  var seqCounter = 0;
+  var pendingCalls = new Map();
+  var eventListeners = new Set();
+
+  function parseBridgePayload(raw) {
+    if (raw == null) return {};
+    if (typeof raw === "object") return raw;
+    try {
+      return JSON.parse(String(raw));
+    } catch (_e) {
+      return { raw: String(raw) };
+    }
+  }
+
+  window.__abiRes = function (id, ok, json) {
+    var key = String(id);
+    var entry = pendingCalls.get(key);
+    if (!entry) return;
+    pendingCalls.delete(key);
+    clearTimeout(entry.timer);
+    var payload = parseBridgePayload(json);
+    if (ok) {
+      entry.resolve(payload);
+    } else {
+      var err = new Error((payload && payload.message) || "Bridge error");
+      err.code = payload && payload.error;
+      entry.reject(err);
+    }
+  };
+
+  window.__abiEvt = function (name, json) {
+    var payload = parseBridgePayload(json);
+    eventListeners.forEach(function (fn) {
+      try {
+        fn(String(name), payload);
+      } catch (_e) {}
+    });
+  };
+
+  function hasNativeBridge() {
+    return typeof window !== "undefined" &&
+      window.Abinet &&
+      typeof window.Abinet.call === "function";
+  }
+
+  function callNative(method, args, timeoutMs) {
+    if (!hasNativeBridge()) {
+      return Promise.reject(new Error("BRIDGE_UNAVAILABLE"));
+    }
+    var id = String(++seqCounter);
+    var payloadStr = JSON.stringify(args || {});
+    var limit = timeoutMs || 60000;
+    return new Promise(function (resolve, reject) {
+      var timer = setTimeout(function () {
+        if (pendingCalls.has(id)) {
+          pendingCalls.delete(id);
+          reject(new Error("BRIDGE_TIMEOUT"));
+        }
+      }, limit);
+      pendingCalls.set(id, { resolve: resolve, reject: reject, timer: timer });
+      try {
+        window.Abinet.call(id, method, payloadStr);
+      } catch (err) {
+        clearTimeout(timer);
+        pendingCalls.delete(id);
+        reject(err);
+      }
+    });
+  }
+
+  /* ---------- Translations (RTL Persian + LTR English) ---------- */
+  var I18N = {
+    fa: {
+      appSub: "کلاینت اختصاصی Xray",
+      tabHome: "خانه",
+      tabConfigs: "کانفیگ‌ها",
+      tabSubs: "اشتراک‌ها",
+      tabSettings: "تنظیمات",
+      stConnected: "متصل و پایدار",
+      stConnecting: "در حال برقراری اتصال...",
+      stDisconnected: "متصل نیست",
+      btnConnect: "اتصال به VPN",
+      btnDisconnect: "قطع اتصال VPN",
+      btnCancelConn: "لغو تلاش اتصال",
+      connModeTitle: "حالت اتصال",
+      modeAuto: "خودکار (Auto)",
+      modeSub: "گروه انتخابی",
+      modeManual: "دستی (Manual)",
+      groupTitle: "گروه فعال",
+      groupAll: "همه",
+      connectedConfig: "کانفیگ متصل‌شده",
+      selectedConfig: "کانفیگ انتخاب‌شده",
+      noneDash: "—",
+      unknownVal: "unknown",
+      metricPing: "پینگ واقعی تونل",
+      metricExitIp: "IP خروجی",
+      metricCountry: "کشور IP",
+      metricDown: "سرعت دانلود",
+      metricUp: "سرعت آپلود",
+      btnMeasure: "تست پینگ و IP",
+      quickImportTitle: "افزودن سریع کانفیگ",
+      btnAddClipboard: "افزودن از کلیپ‌بورد",
+      btnScanQr: "اسکن QR",
+      cfgSummaryTitle: "وضعیت مخزن کانفیگ‌ها",
+      cfgTotalCount: "تعداد کل کانفیگ‌ها (بدون تکرار)",
+      subTotalCount: "تعداد اشتراک‌های ثبت‌شده",
+      stageNoteConfigs: "پایه هسته و ذخیره‌سازی MMKV فعال است. مدیریت پیشرفته گروهی، انتخاب چندگانه و مرتب‌سازی پینگ در مرحله بعدی تکمیل می‌شود.",
+      stageNoteSubs: "دریافت مستقیم اشتراک از طریق هسته Kotlin (بدون پراکسی CORS) در مرحله بعدی به این بخش متصل می‌شود.",
+      settingsAppearance: "ظاهر و عملکرد",
+      lblLanguage: "زبان برنامه",
+      descLanguage: "تغییر آنی فارسی (راست‌چین) و انگلیسی",
+      lblTheme: "تم رنگی",
+      descTheme: "روشن (سفید و آبی) یا تاریک (سرمه‌ای و مشکی)",
+      themeDark: "تاریک",
+      themeLight: "روشن",
+      lblLiteMode: "حالت سبک (Lite Mode)",
+      descLiteMode: "حذف کامل انیمیشن‌ها برای گوشی‌های اقتصادی",
+      on: "فعال",
+      off: "غیرفعال",
+      settingsIran: "مسیریابی و تنظیمات ایران",
+      lblRoutingPreset: "حالت مسیریابی هسته",
+      descRoutingPreset: "اعمال مستقیم قوانین روی Xray-core واقعی",
+      routeIran: "ایران (مستقیم داخل)",
+      routeGlobal: "سراسری (Global)",
+      routeBlack: "لیست سیاه",
+      lblGeoStatus: "وضعیت فایل‌های Geo",
+      geoReady: "آماده در حافظه هسته",
+      geoPending: "در انتظار دریافت / پیش‌فرض",
+      settingsAbout: "درباره برنامه",
+      lblAppName: "نام برنامه",
+      lblCreator: "سازنده",
+      lblPkg: "شناسه بسته",
+      lblCore: "موتور هسته",
+      msgNoConfig: "هنوز کانفیگ معتبری ثبت نشده است. ابتدا از کلیپ‌بورد یا QR کانفیگ اضافه کنید.",
+      msgClipboardEmpty: "کلیپ‌بورد خالی است.",
+      msgImported: "تعداد {n} مورد با موفقیت افزوده شد.",
+      msgPreviewMode: "حالت پیش‌نمایش مرورگر — پل اندروید در داخل APK فعال می‌شود."
+    },
+    en: {
+      appSub: "Powered by Xray-core",
+      tabHome: "Home",
+      tabConfigs: "Configs",
+      tabSubs: "Subscriptions",
+      tabSettings: "Settings",
+      stConnected: "Connected",
+      stConnecting: "Connecting...",
+      stDisconnected: "Disconnected",
+      btnConnect: "Connect VPN",
+      btnDisconnect: "Disconnect VPN",
+      btnCancelConn: "Cancel Connection",
+      connModeTitle: "Connection Mode",
+      modeAuto: "Auto",
+      modeSub: "Subscription",
+      modeManual: "Manual",
+      groupTitle: "Target Group",
+      groupAll: "All",
+      connectedConfig: "Connected Config",
+      selectedConfig: "Selected Config",
+      noneDash: "—",
+      unknownVal: "unknown",
+      metricPing: "Real Tunnel Ping",
+      metricExitIp: "Exit IP",
+      metricCountry: "IP Country",
+      metricDown: "Download Speed",
+      metricUp: "Upload Speed",
+      btnMeasure: "Probe Ping & IP",
+      quickImportTitle: "Quick Import",
+      btnAddClipboard: "Import Clipboard",
+      btnScanQr: "Scan QR",
+      cfgSummaryTitle: "Profile Store Summary",
+      cfgTotalCount: "Unique Configs Stored",
+      subTotalCount: "Active Subscriptions",
+      stageNoteConfigs: "Native MMKV storage and clipboard/QR import are live. Multi-select, group transfer, and batch real-ping sorting arrive in the next stage.",
+      stageNoteSubs: "Direct Kotlin subscription fetching (no CORS proxy) is wired in the next stage.",
+      settingsAppearance: "Appearance & Smoothness",
+      lblLanguage: "Language",
+      descLanguage: "Switch instantly between Persian (RTL) and English",
+      lblTheme: "Color Theme",
+      descTheme: "Light (White/Blue) or Dark (Obsidian/Navy)",
+      themeDark: "Dark",
+      themeLight: "Light",
+      lblLiteMode: "Lite Mode",
+      descLiteMode: "Removes non-essential transitions for low-end phones",
+      on: "On",
+      off: "Off",
+      settingsIran: "Iran & Routing Rules",
+      lblRoutingPreset: "Core Routing Mode",
+      descRoutingPreset: "Applied directly to native v2rayNG Xray rulesets",
+      routeIran: "Iran Bypass",
+      routeGlobal: "Global",
+      routeBlack: "Blacklist",
+      lblGeoStatus: "Geo Assets Status",
+      geoReady: "Installed in userAssetPath",
+      geoPending: "Pending / Fallback",
+      settingsAbout: "About Application",
+      lblAppName: "Application",
+      lblCreator: "Developer",
+      lblPkg: "Package ID",
+      lblCore: "Core Engine",
+      msgNoConfig: "No valid config found yet. Import from Clipboard or QR first.",
+      msgClipboardEmpty: "Clipboard is empty.",
+      msgImported: "Imported {n} item(s) successfully.",
+      msgPreviewMode: "Browser preview — Native Android bridge activates inside the APK."
+    }
+  };
+
+  /* ---------- Minimal Functional SVG Icons ---------- */
+  function IconShieldBolt() {
+    return h("svg", { width: 20, height: 20, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2.2, strokeLinecap: "round", strokeLinejoin: "round" },
+      h("path", { d: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" }),
+      h("path", { d: "M13 8l-3 4h4l-3 4" })
+    );
+  }
+
+  function IconStopSquare() {
+    return h("svg", { width: 19, height: 19, viewBox: "0 0 24 24", fill: "currentColor" },
+      h("rect", { x: 5, y: 5, width: 14, height: 14, rx: 2.5 })
+    );
+  }
+
+  function IconCloseCircle() {
+    return h("svg", { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2.2, strokeLinecap: "round" },
+      h("circle", { cx: 12, cy: 12, r: 9 }),
+      h("path", { d: "M15 9l-6 6M9 9l6 6" })
+    );
+  }
+
+  function IconRefresh() {
+    return h("svg", { width: 17, height: 17, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2.1, strokeLinecap: "round", strokeLinejoin: "round" },
+      h("path", { d: "M21 12a9 9 0 0 0-15.5-6.36L3 8" }),
+      h("path", { d: "M3 3v5h5" }),
+      h("path", { d: "M3 12a9 9 0 0 0 15.5 6.36L21 16" }),
+      h("path", { d: "M16 16h5v5" })
+    );
+  }
+
+  function IconPlus() {
+    return h("svg", { width: 16, height: 16, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2.4, strokeLinecap: "round" },
+      h("path", { d: "M12 5v14M5 12h14" })
+    );
+  }
+
+  function IconQr() {
+    return h("svg", { width: 16, height: 16, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" },
+      h("rect", { x: 3, y: 3, width: 7, height: 7 }),
+      h("rect", { x: 14, y: 3, width: 7, height: 7 }),
+      h("rect", { x: 3, y: 14, width: 7, height: 7 }),
+      h("path", { d: "M14 14h3v3h-3zM19 14h2v2h-2zM14 19h2v2h-2zM18 18h3v3h-3z" })
+    );
+  }
+
+  function IconSettings() {
+    return h("svg", { width: 17, height: 17, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" },
+      h("circle", { cx: 12, cy: 12, r: 3 }),
+      h("path", { d: "M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" })
+    );
+  }
+
+  function formatRate(bytesPerSec) {
+    if (!bytesPerSec || bytesPerSec <= 0) return "0 B/s";
+    var units = ["B/s", "KB/s", "MB/s", "GB/s"];
+    var val = bytesPerSec;
+    var idx = 0;
+    while (val >= 1024 && idx < units.length - 1) {
+      val /= 1024;
+      idx++;
+    }
+    return (idx === 0 ? Math.round(val) : val.toFixed(1)) + " " + units[idx];
+  }
+
+  /* ---------- Main Application Component ---------- */
+  function App() {
+    var _tab = useState("home");
+    var activeTab = _tab[0];
+    var setActiveTab = _tab[1];
+
+    var _status = useState({
+      appName: "BLU VPN",
+      author: "BLU Team",
+      packageName: "com.bluvpn.app",
+      versionName: "2.4.4",
+      coreEngine: "Xray-core (v2rayNG)",
+      running: false,
+      state: "disconnected",
+      selectedGuid: "",
+      selectedName: null,
+      connectedName: null,
+      pingMs: null,
+      exitIp: "unknown",
+      exitCountry: "unknown",
+      serverCount: 0,
+      subCount: 0,
+      groups: [{ id: "__default_subscription__", name: "Default", isSub: false, count: 0 }],
+      geoReady: false,
+      userAssetPath: "",
+      lang: "fa",
+      theme: "dark",
+      liteMode: false,
+      connMode: "auto",
+      selectedGroup: "all",
+      routingMode: "iran"
+    });
+    var status = _status[0];
+    var setStatus = _status[1];
+
+    var _rates = useState({ down: 0, up: 0 });
+    var rates = _rates[0];
+    var setRates = _rates[1];
+
+    var _banner = useState("");
+    var banner = _banner[0];
+    var setBanner = _banner[1];
+
+    var _pageVisible = useState(
+      typeof document !== "undefined" ? document.visibilityState === "visible" : true
+    );
+    var pageVisible = _pageVisible[0];
+    var setPageVisible = _pageVisible[1];
+
+    var connGenRef = useRef(0);
+    var prevTrafficRef = useRef(null);
+
+    var lang = status.lang === "en" ? "en" : "fa";
+    var t = I18N[lang];
+
+    // Sync HTML attributes for RTL/LTR, Theme, and Lite Mode
+    useEffect(function () {
+      var rootEl = document.documentElement;
+      rootEl.setAttribute("lang", lang);
+      rootEl.setAttribute("dir", lang === "fa" ? "rtl" : "ltr");
+      rootEl.setAttribute("data-theme", status.theme === "light" ? "light" : "dark");
+      rootEl.setAttribute("data-lite", status.liteMode ? "1" : "0");
+    }, [lang, status.theme, status.liteMode]);
+
+    var showFeedback = useCallback(function (msg) {
+      setBanner(msg);
+      setTimeout(function () {
+        setBanner(function (cur) {
+          return cur === msg ? "" : cur;
+        });
+      }, 4000);
+    }, []);
+
+    var refreshStatus = useCallback(function () {
+      if (!hasNativeBridge()) return;
+      callNative("getStatus", {}).then(function (snap) {
+        if (snap && typeof snap === "object") {
+          setStatus(function (prev) {
+            return Object.assign({}, prev, snap);
+          });
+        }
+      }).catch(function () {});
+    }, []);
+
+    // Initial getStatus + native event subscription + visibility listener
+    useEffect(function () {
+      refreshStatus();
+
+      function onNativeEvent(name, payload) {
+        if (name === "vpnState" && payload) {
+          setStatus(function (prev) {
+            return Object.assign({}, prev, payload);
+          });
+          if (!payload.running) {
+            prevTrafficRef.current = null;
+            setRates({ down: 0, up: 0 });
+          }
+        } else if (name === "serviceError" && payload && payload.message) {
+          showFeedback(payload.message);
+        } else if (name === "qrResult" && payload && !payload.cancelled) {
+          var total = (payload.addedConfigs || 0) + (payload.addedSubs || 0);
+          showFeedback(I18N[lang].msgImported.replace("{n}", String(total)));
+        }
+      }
+
+      eventListeners.add(onNativeEvent);
+
+      function onVisChange() {
+        var vis = document.visibilityState === "visible";
+        setPageVisible(vis);
+        if (vis) {
+          refreshStatus();
+        }
+      }
+
+      document.addEventListener("visibilitychange", onVisChange);
+      return function () {
+        eventListeners.delete(onNativeEvent);
+        document.removeEventListener("visibilitychange", onVisChange);
+      };
+    }, [refreshStatus, showFeedback, lang]);
+
+    // Poll UID TrafficStats ONLY when Home screen is active, visible, and VPN is connected
+    useEffect(function () {
+      if (!hasNativeBridge() || !status.running || activeTab !== "home" || !pageVisible) {
+        prevTrafficRef.current = null;
+        if (!status.running) {
+          setRates({ down: 0, up: 0 });
+        }
+        return;
+      }
+
+      var cancelled = false;
+      function sampleTraffic() {
+        callNative("getTraffic", {}, 5000).then(function (snap) {
+          if (cancelled || !snap) return;
+          var prev = prevTrafficRef.current;
+          if (prev && snap.ts > prev.ts) {
+            var dtSec = (snap.ts - prev.ts) / 1000;
+            if (dtSec > 0.2) {
+              var dRx = Math.max(0, (snap.rxBytes || 0) - prev.rxBytes);
+              var dTx = Math.max(0, (snap.txBytes || 0) - prev.txBytes);
+              setRates({ down: dRx / dtSec, up: dTx / dtSec });
+            }
+          }
+          prevTrafficRef.current = {
+            rxBytes: snap.rxBytes || 0,
+            txBytes: snap.txBytes || 0,
+            ts: snap.ts || Date.now()
+          };
+        }).catch(function () {});
+      }
+
+      sampleTraffic();
+      var intervalId = setInterval(sampleTraffic, 1500);
+      return function () {
+        cancelled = true;
+        clearInterval(intervalId);
+      };
+    }, [status.running, activeTab, pageVisible]);
+
+    function updatePref(patch) {
+      setStatus(function (prev) {
+        return Object.assign({}, prev, patch);
+      });
+      if (hasNativeBridge()) {
+        callNative("setUiPrefs", patch).catch(function () {});
+      }
+    }
+
+    function handleConnect() {
+      var myGen = ++connGenRef.current;
+      if (!hasNativeBridge()) {
+        showFeedback(t.msgPreviewMode);
+        return;
+      }
+      setStatus(function (prev) {
+        return Object.assign({}, prev, { state: "connecting" });
+      });
+      callNative("connect", {
+        gen: myGen,
+        mode: status.connMode,
+        groupId: status.selectedGroup,
+        guid: status.selectedGuid
+      }, 90000).then(function (snap) {
+        if (connGenRef.current !== myGen) return;
+        if (snap && snap.appName) {
+          setStatus(function (prev) {
+            return Object.assign({}, prev, snap);
+          });
+        }
+      }).catch(function (err) {
+        if (connGenRef.current !== myGen) return;
+        setStatus(function (prev) {
+          return Object.assign({}, prev, { state: prev.running ? "connected" : "disconnected" });
+        });
+        if (err && String(err.message).indexOf("NO_VALID_CONFIG") >= 0) {
+          showFeedback(t.msgNoConfig);
+        } else if (err && err.message) {
+          showFeedback(err.message);
+        }
+      });
+    }
+
+    function handleCancelOrDisconnect() {
+      connGenRef.current += 1;
+      if (!hasNativeBridge()) return;
+      callNative("disconnect", {}).then(function (snap) {
+        if (snap && snap.appName) {
+          setStatus(function (prev) {
+            return Object.assign({}, prev, snap);
+          });
+        }
+      }).catch(function () {});
+    }
+
+    function handleImportClipboard() {
+      if (!hasNativeBridge()) {
+        showFeedback(t.msgPreviewMode);
+        return;
+      }
+      callNative("importClipboard", { groupId: status.selectedGroup }).then(function (res) {
+        if (res && res.empty) {
+          showFeedback(t.msgClipboardEmpty);
+          return;
+        }
+        var total = ((res && res.addedConfigs) || 0) + ((res && res.addedSubs) || 0);
+        showFeedback(t.msgImported.replace("{n}", String(total)));
+        refreshStatus();
+      }).catch(function (e) {
+        showFeedback(e.message || "Error");
+      });
+    }
+
+    function handleScanQr() {
+      if (!hasNativeBridge()) {
+        showFeedback(t.msgPreviewMode);
+        return;
+      }
+      callNative("scanQr", {}).catch(function (e) {
+        showFeedback(e.message || "QR error");
+      });
+    }
+
+    function handleRoutingChange(mode) {
+      setStatus(function (prev) {
+        return Object.assign({}, prev, { routingMode: mode });
+      });
+      if (hasNativeBridge()) {
+        callNative("setRoutingPreset", { mode: mode }).then(function (snap) {
+          if (snap && snap.appName) {
+            setStatus(function (prev) {
+              return Object.assign({}, prev, snap);
+            });
+          }
+        }).catch(function () {});
+      }
+    }
+
+    var isConnected = Boolean(status.running);
+    var isConnecting = !isConnected && status.state === "connecting";
+
+    /* ---------- Render Home View ---------- */
+    function renderHome() {
+      var badgeClass = "status-badge" +
+        (isConnected ? " is-connected" : isConnecting ? " is-connecting" : "");
+      var badgeLabel = isConnected
+        ? t.stConnected
+        : isConnecting
+          ? t.stConnecting
+          : t.stDisconnected;
+
+      var primaryBtn;
+      if (isConnected) {
+        primaryBtn = h(
+          "button",
+          { type: "button", className: "btn-disconnect", onClick: handleCancelOrDisconnect },
+          h(IconStopSquare),
+          h("span", null, t.btnDisconnect)
+        );
+      } else if (isConnecting) {
+        primaryBtn = h(
+          "button",
+          { type: "button", className: "btn-cancel-conn", onClick: handleCancelOrDisconnect },
+          h(IconCloseCircle),
+          h("span", null, t.btnCancelConn)
+        );
+      } else {
+        primaryBtn = h(
+          "button",
+          { type: "button", className: "btn-connect", onClick: handleConnect },
+          h(IconShieldBolt),
+          h("span", null, t.btnConnect)
+        );
+      }
+
+      var groups = Array.isArray(status.groups) ? status.groups : [];
+      var pingDisplay = status.pingMs != null && status.pingMs >= 0
+        ? status.pingMs + " ms"
+        : t.noneDash;
+      var ipDisplay = isConnected ? (status.exitIp || t.unknownVal) : t.noneDash;
+      var countryDisplay = isConnected ? (status.exitCountry || t.unknownVal) : t.noneDash;
+
+      return h("div", { className: "stack" },
+        !hasNativeBridge() && h("div", { className: "notice-banner" }, t.msgPreviewMode),
+        banner && h("div", { className: "notice-banner" }, banner),
+
+        h("section", { className: "card card-hero" },
+          h("div", { className: "card-header-row" },
+            h("div", { className: badgeClass },
+              h("span", { className: "status-dot" }),
+              h("span", null, badgeLabel)
+            ),
+            h("button", {
+              type: "button",
+              className: "btn-refresh",
+              title: t.btnMeasure,
+              onClick: function () {
+                if (isConnected && hasNativeBridge()) {
+                  callNative("measureActiveDelay", {}).catch(function () {});
+                } else {
+                  refreshStatus();
+                }
+              }
+            }, h(IconRefresh))
+          ),
+
+          primaryBtn,
+
+          h("div", { className: "active-server-box" },
+            h("div", { className: "active-server-meta" },
+              h("span", { className: "meta-caption" }, isConnected ? t.connectedConfig : t.selectedConfig),
+              h("span", { className: "meta-value" },
+                (isConnected ? status.connectedName : status.selectedName) || t.noneDash
+              )
+            ),
+            status.selectedProtocol && h("span", { className: "ltr-token" }, status.selectedProtocol)
+          )
+        ),
+
+        /* Connection Mode Selector: Auto | Subscription | Manual */
+        h("section", { className: "card" },
+          h("div", { className: "card-header-row", style: { marginBottom: "8px" } },
+            h("span", { className: "section-label" }, t.connModeTitle)
+          ),
+          h("div", { className: "seg-group" },
+            [
+              { id: "auto", label: t.modeAuto },
+              { id: "subscription", label: t.modeSub },
+              { id: "manual", label: t.modeManual }
+            ].map(function (m) {
+              var sel = status.connMode === m.id;
+              return h("button", {
+                key: m.id,
+                type: "button",
+                className: "seg-btn" + (sel ? " is-selected" : ""),
+                onClick: function () { updatePref({ connMode: m.id }); }
+              },
+                sel && h("span", { className: "seg-check" }),
+                h("span", null, m.label)
+              );
+            })
+          ),
+
+          /* Group Selector */
+          h("div", { className: "card-header-row", style: { marginTop: "12px", marginBottom: "8px" } },
+            h("span", { className: "section-label" }, t.groupTitle)
+          ),
+          h("div", { className: "group-strip" },
+            h("button", {
+              type: "button",
+              className: "group-chip" + (status.selectedGroup === "all" ? " is-selected" : ""),
+              onClick: function () { updatePref({ selectedGroup: "all" }); }
+            },
+              h("span", null, t.groupAll),
+              h("span", { className: "group-count" }, String(status.serverCount || 0))
+            ),
+            groups.map(function (g) {
+              var sel = status.selectedGroup === g.id;
+              return h("button", {
+                key: g.id,
+                type: "button",
+                className: "group-chip" + (sel ? " is-selected" : ""),
+                onClick: function () { updatePref({ selectedGroup: g.id }); }
+              },
+                h("span", null, g.name),
+                h("span", { className: "group-count" }, String(g.count || 0))
+              );
+            })
+          )
+        ),
+
+        /* Real Tunnel Telemetry: Ping, Exit IP, Country, Download & Upload Speed */
+        h("section", { className: "card" },
+          h("div", { className: "metrics-grid" },
+            h("div", { className: "metric-tile" },
+              h("span", { className: "metric-title" }, t.metricPing),
+              h("span", { className: "metric-num" }, pingDisplay)
+            ),
+            h("div", { className: "metric-tile" },
+              h("span", { className: "metric-title" }, t.metricCountry),
+              h("span", { className: "metric-num" }, countryDisplay)
+            ),
+            h("div", { className: "metric-tile", style: { gridColumn: "1 / -1" } },
+              h("span", { className: "metric-title" }, t.metricExitIp),
+              h("span", { className: "metric-num" }, ipDisplay)
+            ),
+            h("div", { className: "metric-tile" },
+              h("span", { className: "metric-title" }, t.metricDown),
+              h("span", { className: "metric-num" }, isConnected ? formatRate(rates.down) : t.noneDash)
+            ),
+            h("div", { className: "metric-tile" },
+              h("span", { className: "metric-title" }, t.metricUp),
+              h("span", { className: "metric-num" }, isConnected ? formatRate(rates.up) : t.noneDash)
+            )
+          )
+        ),
+
+        /* Quick Import Bar */
+        h("section", { className: "card" },
+          h("div", { className: "card-header-row", style: { marginBottom: "10px" } },
+            h("span", { className: "section-label" }, t.quickImportTitle)
+          ),
+          h("div", { className: "quick-actions-bar" },
+            h("button", { type: "button", className: "btn-add", onClick: handleImportClipboard },
+              h(IconPlus),
+              h("span", null, t.btnAddClipboard)
+            ),
+            h("button", { type: "button", className: "btn-add", onClick: handleScanQr },
+              h(IconQr),
+              h("span", null, t.btnScanQr)
+            )
+          )
+        )
+      );
+    }
+
+    /* ---------- Render Configs Foundation Tab ---------- */
+    function renderConfigs() {
+      return h("div", { className: "stack" },
+        banner && h("div", { className: "notice-banner" }, banner),
+        h("section", { className: "card" },
+          h("div", { className: "card-header-row", style: { marginBottom: "10px" } },
+            h("span", { className: "section-label" }, t.cfgSummaryTitle),
+            h("button", { type: "button", className: "btn-refresh", onClick: refreshStatus }, h(IconRefresh))
+          ),
+          h("div", { className: "cfg-row", style: { marginBottom: "8px" } },
+            h("span", null, t.cfgTotalCount),
+            h("strong", { className: "ltr-token" }, String(status.serverCount || 0))
+          ),
+          h("div", { className: "quick-actions-bar", style: { marginTop: "10px" } },
+            h("button", { type: "button", className: "btn-add", onClick: handleImportClipboard },
+              h(IconPlus),
+              h("span", null, t.btnAddClipboard)
+            ),
+            h("button", { type: "button", className: "btn-add", onClick: handleScanQr },
+              h(IconQr),
+              h("span", null, t.btnScanQr)
+            )
+          )
+        ),
+        h("div", { className: "notice-banner" }, t.stageNoteConfigs)
+      );
+    }
+
+    /* ---------- Render Subscriptions Foundation Tab ---------- */
+    function renderSubs() {
+      return h("div", { className: "stack" },
+        h("section", { className: "card" },
+          h("div", { className: "card-header-row", style: { marginBottom: "10px" } },
+            h("span", { className: "section-label" }, t.tabSubs),
+            h("button", { type: "button", className: "btn-refresh", onClick: refreshStatus }, h(IconRefresh))
+          ),
+          h("div", { className: "cfg-row" },
+            h("span", null, t.subTotalCount),
+            h("strong", { className: "ltr-token" }, String(status.subCount || 0))
+          )
+        ),
+        h("div", { className: "notice-banner" }, t.stageNoteSubs)
+      );
+    }
+
+    /* ---------- Render Settings Tab ---------- */
+    function renderSettings() {
+      return h("div", { className: "stack" },
+        h("section", { className: "card" },
+          h("div", { className: "section-label", style: { marginBottom: "10px" } }, t.settingsAppearance),
+
+          h("div", { className: "setting-row" },
+            h("div", { className: "setting-info" },
+              h("span", { className: "setting-title" }, t.lblLanguage),
+              h("span", { className: "setting-desc" }, t.descLanguage)
+            ),
+            h("button", {
+              type: "button",
+              className: "btn-icon-plain",
+              onClick: function () { updatePref({ lang: lang === "fa" ? "en" : "fa" }); }
+            }, lang === "fa" ? "English" : "فارسی")
+          ),
+
+          h("div", { className: "setting-row" },
+            h("div", { className: "setting-info" },
+              h("span", { className: "setting-title" }, t.lblTheme),
+              h("span", { className: "setting-desc" }, t.descTheme)
+            ),
+            h("button", {
+              type: "button",
+              className: "btn-icon-plain",
+              onClick: function () {
+                updatePref({ theme: status.theme === "light" ? "dark" : "light" });
+              }
+            }, status.theme === "light" ? t.themeLight : t.themeDark)
+          ),
+
+          h("div", { className: "setting-row" },
+            h("div", { className: "setting-info" },
+              h("span", { className: "setting-title" }, t.lblLiteMode),
+              h("span", { className: "setting-desc" }, t.descLiteMode)
+            ),
+            h("button", {
+              type: "button",
+              className: "btn-icon-plain",
+              onClick: function () { updatePref({ liteMode: !status.liteMode }); }
+            }, status.liteMode ? t.on : t.off)
+          )
+        ),
+
+        h("section", { className: "card" },
+          h("div", { className: "section-label", style: { marginBottom: "10px" } }, t.settingsIran),
+          h("div", { className: "setting-desc", style: { marginBottom: "8px" } }, t.descRoutingPreset),
+          h("div", { className: "seg-group" },
+            [
+              { id: "iran", label: t.routeIran },
+              { id: "global", label: t.routeGlobal },
+              { id: "black", label: t.routeBlack }
+            ].map(function (r) {
+              var sel = status.routingMode === r.id;
+              return h("button", {
+                key: r.id,
+                type: "button",
+                className: "seg-btn" + (sel ? " is-selected" : ""),
+                onClick: function () { handleRoutingChange(r.id); }
+              },
+                sel && h("span", { className: "seg-check" }),
+                h("span", null, r.label)
+              );
+            })
+          ),
+          h("div", { className: "setting-row", style: { marginTop: "10px" } },
+            h("div", { className: "setting-info" },
+              h("span", { className: "setting-title" }, t.lblGeoStatus),
+              status.userAssetPath && h("span", { className: "setting-desc ltr-token" }, status.userAssetPath)
+            ),
+            h("span", { className: "status-badge" + (status.geoReady ? " is-connected" : "") },
+              status.geoReady ? t.geoReady : t.geoPending
+            )
+          )
+        ),
+
+        h("section", { className: "card" },
+          h("div", { className: "section-label", style: { marginBottom: "10px" } }, t.settingsAbout),
+          h("div", { className: "setting-row" },
+            h("span", { className: "setting-title" }, t.lblAppName),
+            h("span", { className: "ltr-token" }, status.appName + " v" + status.versionName)
+          ),
+          h("div", { className: "setting-row" },
+            h("span", { className: "setting-title" }, t.lblCreator),
+            h("span", { className: "ltr-token" }, status.author || "BLU Team")
+          ),
+          h("div", { className: "setting-row" },
+            h("span", { className: "setting-title" }, t.lblPkg),
+            h("span", { className: "ltr-token" }, status.packageName)
+          ),
+          h("div", { className: "setting-row" },
+            h("span", { className: "setting-title" }, t.lblCore),
+            h("span", { className: "ltr-token" }, status.coreEngine)
+          )
+        )
+      );
+    }
+
+    return h("div", { className: "app-shell" },
+      h("header", { className: "top-bar" },
+        h("div", { className: "brand-mark" },
+          h("span", { className: "brand-logo", "aria-hidden": "true" }, "B"),
+          h("div", { className: "brand-titles" },
+            h("span", { className: "brand-name" }, status.appName || "BLU VPN"),
+            h("span", { className: "brand-sub" }, t.appSub)
+          )
+        ),
+        h("div", { className: "top-actions" },
+          h("button", {
+            type: "button",
+            className: "btn-icon-plain",
+            onClick: function () { updatePref({ lang: lang === "fa" ? "en" : "fa" }); }
+          }, lang === "fa" ? "EN" : "فا"),
+          h("button", {
+            type: "button",
+            className: "btn-icon-plain",
+            title: t.tabSettings,
+            onClick: function () { setActiveTab("settings"); }
+          }, h(IconSettings))
+        )
+      ),
+
+      h("main", { className: "main-scroll" },
+        activeTab === "home"
+          ? renderHome()
+          : activeTab === "configs"
+            ? renderConfigs()
+            : activeTab === "subs"
+              ? renderSubs()
+              : renderSettings()
+      ),
+
+      h("nav", { className: "bottom-nav" },
+        [
+          { id: "home", label: t.tabHome },
+          { id: "configs", label: t.tabConfigs },
+          { id: "subs", label: t.tabSubs },
+          { id: "settings", label: t.tabSettings }
+        ].map(function (item) {
+          return h("button", {
+            key: item.id,
+            type: "button",
+            className: "nav-item" + (activeTab === item.id ? " is-active" : ""),
+            onClick: function () { setActiveTab(item.id); }
+          }, h("span", null, item.label));
+        })
+      )
+    );
+  }
+
+  var container = document.getElementById("root");
+  if (ReactDOM.createRoot) {
+    ReactDOM.createRoot(container).render(h(App));
+  } else {
+    ReactDOM.render(h(App), container);
+  }
+})();
+
+  </script>
+</body>
+</html>

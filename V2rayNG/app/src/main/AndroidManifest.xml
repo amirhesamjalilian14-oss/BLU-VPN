@@ -61,10 +61,13 @@
                 android:value="true" />
         </service>
 
+        <!-- BLU-VPN:BEGIN -->
         <activity
-            android:name=".ui.mobile.main.MainActivity"
+            android:name=".ui.AbinetActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
             android:exported="true"
-            android:launchMode="singleTask">
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -72,11 +75,15 @@
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
             </intent-filter>
-
             <meta-data
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />
         </activity>
+        <activity
+            android:name=".ui.mobile.main.MainActivity"
+            android:exported="false"
+            android:launchMode="singleTask" />
+        <!-- BLU-VPN:END -->
         <activity
             android:name=".ui.tv.main.TvMainActivity"
             android:exported="true"
