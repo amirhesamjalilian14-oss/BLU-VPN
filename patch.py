@@ -51,13 +51,21 @@ MANIFEST_BLOCK = """        <!-- BLU-VPN:BEGIN -->
         <!-- BLU-VPN:END -->"""
 
 REQUIRED_SYMBOLS: list[tuple[str, list[str]]] = [
-    ("handler/AngConfigManager.kt", ["object AngConfigManager", "fun importBatchConfig("]),
-    ("handler/MmkvManager.kt", ["object MmkvManager", "fun decodeAllServerList(", "fun decodeSubscriptions(", "fun encodeSettings("]),
+    ("handler/AngConfigManager.kt", ["object AngConfigManager", "fun importBatchConfig(", "fun generateDescription("]),
+    ("handler/MmkvManager.kt", ["object MmkvManager", "fun decodeAllServerList(", "fun decodeSubscriptions(", "fun encodeSettings(", "fun removeOrphanedServerProfiles("]),
+    ("dto/entities/ProfileItem.kt", ["data class ProfileItem", "fun duplicateIdentity("]),
     ("core/LauncherManager.kt", ["object LauncherManager", "fun startService(", "fun stopService(", "fun restartService("]),
     ("core/CoreServiceManager.kt", ["object CoreServiceManager", "fun isRunning("]),
-    ("helper/MessageHelper.kt", ["object MessageHelper", "fun sendMsg2Service("]),
-    ("handler/SettingsManager.kt", ["object SettingsManager", "fun initAssets(", "fun resetRoutingRulesetsFromPresets("]),
+    ("core/CoreConfigManager.kt", ["object CoreConfigManager", "fun getV2rayConfig("]),
+    ("service/CoreTestService.kt", ["class CoreTestService"]),
+    ("helper/MessageHelper.kt", ["object MessageHelper", "fun sendMsg2Service(", "fun sendMsg2ServiceForResult(", "fun sendMsg2TestService("]),
+    ("handler/SettingsManager.kt", ["object SettingsManager", "fun initAssets(", "fun resetRoutingRulesetsFromPresets(", "fun saveRoutingRuleset("]),
+    ("handler/SubscriptionInfoParser.kt", ["object SubscriptionInfoParser", "fun parse("]),
     ("ui/mobile/ScannerActivity.kt", ["class ScannerActivity"]),
+    ("util/QRCodeDecoder.kt", ["object QRCodeDecoder", "fun createQRCode(", "fun syncDecodeQRCode("]),
+    ("util/HttpUtil.kt", ["object HttpUtil", "fun getUrlContentWithUserAgent(", "fun downloadToFile("]),
+    ("util/AppManagerUtil.kt", ["object AppManagerUtil", "fun loadNetworkAppList("]),
+    ("util/ZipUtil.kt", ["object ZipUtil", "fun zipFromFolder(", "fun unzipToFolder("]),
     ("util/Utils.kt", ["object Utils", "fun userAssetPath(", "fun getClipboard(", "fun isXray("]),
 ]
 
@@ -99,10 +107,12 @@ def verify_real_source(v2ray_dir: Path) -> None:
 
 
 def copy_activity(root: Path, v2ray_dir: Path) -> None:
-    src = root / "android" / "AbinetActivity.kt"
-    dst = v2ray_dir / "app" / "src" / "main" / "java" / "com" / "v2ray" / "ang" / "ui" / "AbinetActivity.kt"
-    write_if_changed(dst, src.read_text(encoding="utf-8"))
-    log(f"Synced {dst.relative_to(v2ray_dir)}")
+    ui_dir = v2ray_dir / "app" / "src" / "main" / "java" / "com" / "v2ray" / "ang" / "ui"
+    for kt_name in ("BluCoreBridgeHelper.kt", "AbinetActivity.kt"):
+        src = root / "android" / kt_name
+        dst = ui_dir / kt_name
+        write_if_changed(dst, src.read_text(encoding="utf-8"))
+        log(f"Synced {dst.relative_to(v2ray_dir)}")
 
 
 def patch_manifest(v2ray_dir: Path) -> None:
