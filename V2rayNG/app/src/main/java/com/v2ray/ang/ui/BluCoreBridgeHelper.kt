@@ -460,7 +460,7 @@ internal object BluCoreBridgeHelper {
             put("reserved", p.reserved ?: "")
             put("mtu", p.mtu ?: 1420)
             put("obfsPassword", p.obfsPassword ?: "")
-            put("pinSHA256", p.pinSHA256 ?: "")
+            put("pinSHA256", p.pinnedCA256 ?: "")
             put("portHopping", p.portHopping ?: "")
             put("portHoppingInterval", p.portHoppingInterval ?: "")
             put("rawJson", if (p.configType == EConfigType.CUSTOM) (MmkvManager.decodeServerRaw(guid) ?: "") else "")
@@ -480,7 +480,8 @@ internal object BluCoreBridgeHelper {
         val configType = runCatching { EConfigType.valueOf(typeStr) }.getOrDefault(EConfigType.VLESS)
 
         val base = if (isEdit) {
-            MmkvManager.decodeServerConfig(editingGuid) ?: ProfileItem.create(configType)
+            MmkvManager.decodeServerConfig(editingGuid)?.copy(configType = configType)
+                ?: ProfileItem.create(configType)
         } else {
             ProfileItem.create(configType)
         }
@@ -491,7 +492,6 @@ internal object BluCoreBridgeHelper {
         val portNum = serverPort.toIntOrNull()
         require(portNum != null && portNum in 1..65535) { "Valid port (1-65535) is required" }
 
-        base.configType = configType
         base.remarks = args.optString("remarks").trim().ifEmpty { "$serverHost:$serverPort" }
         base.server = serverHost
         base.serverPort = serverPort
@@ -524,7 +524,7 @@ internal object BluCoreBridgeHelper {
             base.mtu = args.optInt("mtu", 1420).coerceIn(1280, 9000)
         }
         base.obfsPassword = args.optString("obfsPassword").trim().takeIf { it.isNotEmpty() }
-        base.pinSHA256 = args.optString("pinSHA256").trim().takeIf { it.isNotEmpty() }
+        base.pinnedCA256 = args.optString("pinSHA256").trim().takeIf { it.isNotEmpty() }
         base.portHopping = args.optString("portHopping").trim().takeIf { it.isNotEmpty() }
         base.portHoppingInterval = args.optString("portHoppingInterval").trim().takeIf { it.isNotEmpty() }
         if (!isEdit) {
@@ -1297,7 +1297,7 @@ internal object BluCoreBridgeHelper {
     /**
      * Section 9: Per-App Proxy (loads real installed apps via AppManagerUtil.loadNetworkAppList).
      */
-    fun getPerAppProxyState(context: Context, includeSystem: Boolean): JSONObject {
+    suspend fun getPerAppProxyState(context: Context, includeSystem: Boolean): JSONObject {
         val enabled = MmkvManager.decodeSettingsBool(AppConfig.PREF_PER_APP_PROXY, false)
         val bypassApps = MmkvManager.decodeSettingsBool(AppConfig.PREF_BYPASS_APPS, false)
         val selectedSet = MmkvManager.decodeSettingsStringSet(AppConfig.PREF_PER_APP_PROXY_SET) ?: mutableSetOf()

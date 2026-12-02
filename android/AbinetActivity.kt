@@ -376,12 +376,14 @@ class AbinetActivity : AppCompatActivity() {
                                 MmkvManager.encodeServerTestDelayMillis(sel, res.delayMillis)
                             }
                         }
-                        if (!res.ipAddress.isNullOrBlank()) {
-                            exitIp = res.ipAddress
+                        val ip = res.ipAddress?.trim().orEmpty()
+                        if (ip.isNotEmpty()) {
+                            exitIp = ip
                             MmkvManager.encodeSettings(KEY_PERSISTED_EXIT_IP, exitIp)
                         }
-                        if (!res.country.isNullOrBlank()) {
-                            exitCountry = res.country
+                        val country = res.country?.trim().orEmpty()
+                        if (country.isNotEmpty()) {
+                            exitCountry = country
                             MmkvManager.encodeSettings(KEY_PERSISTED_EXIT_COUNTRY, exitCountry)
                         }
                         val waiter = activeTunnelProbeWaiter
